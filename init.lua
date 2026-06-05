@@ -53,19 +53,6 @@ vim.diagnostic.config({
     virtual_text = false,
 })
 
--- レファレンス ハイライトの設定 (カーソル下の変数のハイライト)
--- vim.cmd [[
--- set updatetime=500
--- highlight LspReferenceText  cterm=underline ctermfg=1 ctermbg=8 gui=underline guifg=#A00000 guibg=#104040
--- highlight LspReferenceRead  cterm=underline ctermfg=1 ctermbg=8 gui=underline guifg=#A00000 guibg=#104040
--- highlight LspReferenceWrite cterm=underline ctermfg=1 ctermbg=8 gui=underline guifg=#A00000 guibg=#104040
--- augroup lsp_document_highlight
---   autocmd!
---   autocmd CursorHold,CursorHoldI * lua vim.lsp.buf.document_highlight()
---   autocmd CursorMoved,CursorMovedI * lua vim.lsp.buf.clear_references()
--- augroup END
--- ]]
-
 -- fortls の設定
 vim.lsp.enable("fortls")
 
@@ -207,8 +194,6 @@ vim.opt.softtabstop = 4
 -- インデント幅を決定します。
 vim.opt.shiftwidth = 4
 
--- カーソルを点滅しないようにします。
---vim.opt.guicursor = a:blinkon0
 -- カーソルの位置表示
 vim.opt.ruler = true
 -- カーソル行にラインを表示します。
@@ -283,65 +268,6 @@ vim.opt.completeopt = {"menu", "menuone", "noselect", "fuzzy", "popup"}
 
 -- ターミナルの透過を反映するための設定です。
 vim.cmd "hi normal guibg=none"
-
---------------------------------------------------------------------------------
--- CopilotChat キーマッピング
---------------------------------------------------------------------------------
-
--- チャットウィンドウのトグル
-vim.keymap.set('n', '<leader>cc', ':CopilotChatToggle<CR>', { desc = "CopilotChat: チャットトグル" })
-vim.keymap.set('n', '<leader>cq', ':CopilotChat ', { desc = "CopilotChat: クイック質問" })
-
--- ビジュアルモード選択でのアクション
-vim.keymap.set('v', '<leader>ce', ':CopilotChatExplain<CR>', { desc = "CopilotChat: コードの説明" })
-vim.keymap.set('v', '<leader>cr', ':CopilotChatReview<CR>', { desc = "CopilotChat: コードレビュー" })
-vim.keymap.set('v', '<leader>cf', ':CopilotChatFix<CR>', { desc = "CopilotChat: コード修正" })
-vim.keymap.set('v', '<leader>co', ':CopilotChatOptimize<CR>', { desc = "CopilotChat: 最適化" })
-vim.keymap.set('v', '<leader>cd', ':CopilotChatDocs<CR>', { desc = "CopilotChat: ドキュメント生成" })
-vim.keymap.set('v', '<leader>ct', ':CopilotChatTests<CR>', { desc = "CopilotChat: テスト生成" })
-
--- ノーマルモードでのアクション
-vim.keymap.set('n', '<leader>cD', ':CopilotChatFixDiagnostic<CR>', { desc = "CopilotChat: 診断修正" })
-vim.keymap.set('n', '<leader>cco', ':CopilotChatCommit<CR>', { desc = "CopilotChat: コミットメッセージ" })
-vim.keymap.set('n', '<leader>cs', ':CopilotChatCommitStaged<CR>', { desc = "CopilotChat: ステージ済みコミット" })
-
--- バッファ全体を対象にした質問
-vim.keymap.set('n', '<leader>cb', ':CopilotChatBuffer ', { desc = "CopilotChat: バッファについて質問" })
-
--- インラインチャット（ビジュアル選択でプロンプト入力）
-vim.keymap.set('v', '<leader>ci', function()
-  local input = vim.fn.input("CopilotChat: ")
-  if input ~= "" then
-    vim.cmd("'<,'>CopilotChat " .. input)
-  end
-end, { desc = "CopilotChat: 選択範囲を編集" })
-
--- 選択範囲に対して直接質問
-vim.keymap.set('v', '<leader>cq', ':CopilotChat ', { desc = "CopilotChat: 選択範囲について質問" })
-
--- 履歴管理
-vim.keymap.set('n', '<leader>ch', ':CopilotChatLoad<CR>', { desc = "CopilotChat: 履歴を読み込む" })
-vim.keymap.set('n', '<leader>cH', ':CopilotChatClearHistory<CR>', { desc = "CopilotChat: 現在の履歴をクリア" })
-
---------------------------------------------------------------------------------
--- CopilotChat 履歴管理コマンド
---------------------------------------------------------------------------------
-
--- 履歴ディレクトリ内のすべてのファイルを削除するコマンド
-vim.api.nvim_create_user_command('CopilotChatDeleteAllHistory', function()
-  local history_path = vim.fn.expand("~/.local/share/nvim/copilot_chat_history")
-  local choice = vim.fn.confirm("すべての CopilotCha 履歴を削除しますか？", "&Yes\n&No", 2)
-  if choice == 1 then
-    vim.fn.system("rm -rf " .. history_path .. "/*")
-    print("すべての CopilotChat 履歴を削除しました")
-  end
-end, { desc = "すべての CopilotChat 履歴を削除" })
-
--- 履歴ディレクトリを開くコマンド
-vim.api.nvim_create_user_command('CopilotChatOpenHistoryDir', function()
-  local history_path = vim.fn.expand("~/.local/share/nvim/copilot_chat_history")
-  vim.cmd("edit " .. history_path)
-end, { desc = "CopilotChat 履歴ディレクトリを開く" })
 
 --------------------------------------------------------------------------------
 -- IME の切替
