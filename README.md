@@ -115,6 +115,38 @@ Required for TypeScript language server (after/lsp/ts_ls.lua).
 npm install -g typescript
 ```
 
+#### R with languageserver
+
+Required for the R language server (after/lsp/r_language_server.lua).
+
+The R `languageserver` package provides the LSP implementation. Neovim launches
+it via `R -e "languageserver::run()"`, so make sure `R` is on your `PATH`.
+
+**Windows:**
+```powershell
+# Install R from https://cran.r-project.org/bin/windows/base/
+# (or: winget install --id RProject.R)
+
+# Install the languageserver package
+Rscript -e "install.packages('languageserver', repos='https://cloud.r-project.org')"
+```
+
+**Ubuntu:**
+```bash
+sudo apt update
+sudo apt install r-base
+
+# Install the languageserver package
+Rscript -e "install.packages('languageserver', repos='https://cloud.r-project.org')"
+```
+
+**Note:** Use a recent version of R. Older versions (e.g. 4.1.x) may fail to
+install `languageserver` because only source packages are available and they
+require a newer R. If `Rscript` resolves to an old R despite a newer one being
+installed, check your `PATH` order (`where.exe Rscript` on Windows). You can
+verify the setup with `Rscript -e "languageserver::run()"` — it should hang
+waiting for input (Ctrl-C to exit).
+
 #### Python with debugpy
 Required for Python debugging with nvim-dap.
 
