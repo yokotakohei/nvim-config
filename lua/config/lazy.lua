@@ -139,7 +139,34 @@ local plugins = {
   ------------------------------------------------------------------------------
 
   --- Git の機能を統合するためのプラグイン
-  "lewis6991/gitsigns.nvim",
+  {
+    "lewis6991/gitsigns.nvim",
+    config = function()
+      require("plugins.gitsigns_config").setup()
+    end
+  },
+
+  --- 差分やコミット履歴をまとめて確認するためのプラグイン
+  {
+    "sindrets/diffview.nvim",
+    config = function()
+      require("plugins.diffview_config").setup()
+    end
+  },
+
+  ------------------------------------------------------------------------------
+  -- AI に関するプラグイン
+  ------------------------------------------------------------------------------
+
+  --- Claude Code と連携するプラグイン
+  --- (Claude Code 本体は WezTerm の別ペインで起動し、/ide で接続します)
+  {
+    "coder/claudecode.nvim",
+    lazy = false,  -- 起動時に接続用のサーバーを立ち上げます
+    config = function()
+      require("plugins.claudecode_config").setup()
+    end
+  },
 
   ------------------------------------------------------------------------------
   -- DAP (Debug Adapter Protocol) に関するプラグイン
